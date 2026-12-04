@@ -1,6 +1,6 @@
 {
-  "title": "Sidewalk project",
-  "description": "This dashboard application provides users with real-time data visualization and analytics, enabling informed decision-making for businesses and organizations.",
+  "title": "Disaster Project",
+  "description": "Road damage assessment after a disaster: damaged road segments by county, severity, and a before/after timeline.",
   "robots": {
     "index": false
   },
