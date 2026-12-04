@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Manual only: run it from the repo's Actions tab after turning on Pages
-# (Settings > Pages > Source: GitHub Actions) and adding the VITE_MAPBOX_TOKEN secret.
+# Builds and publishes the site on every push to main (and on demand from the Actions tab).
+# Needs Settings > Pages > Source: GitHub Actions, and the VITE_MAPBOX_TOKEN repository secret.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check the Mapbox token secret is set
+        run: test -n "$VITE_MAPBOX_TOKEN" || (echo "::error::Add the VITE_MAPBOX_TOKEN repository secret" && exit 1)
+        env:
+          VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
       - name: Build
         run: npm run build
         env:
