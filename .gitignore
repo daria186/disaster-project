@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment — contains the Mapbox token (see .env.example)
+.env
+.env.local
+.env.*.local
+
+# Editor / OS cruft
+.DS_Store
+*.local
+.vscode/
+.idea/
+
+# Claude working notes
+.superpowers/

@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,700;1,9..40,200;1,9..40,300;1,9..40,400;1,9..40,700&display=swap');
+@import 'tailwindcss';
+
+/* The Figma export tags text with family names like "DM Sans:Light" that don't match the loaded
+   "DM Sans" webfont, so text silently fell back to the system sans-serif. Force the real DM Sans
+   everywhere — weights still come from the existing font-weight utilities. Unlayered, so it wins
+   over Tailwind's layered font-family utilities without needing !important. */
+#root,
+#root * {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Animated download icon — plays only while its card is hovered. */
+.download-icon .download-arrow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.download-icon .download-tray {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.download-trigger:hover .download-arrow {
+  animation: arrow-spring 1.35s linear infinite;
+  will-change: transform;
+}
+.download-trigger:hover .download-tray {
+  animation: tray-impact 1.35s linear infinite;
+  will-change: transform;
+}
+
+@keyframes arrow-spring {
+  0%, 10% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  28% { transform: translateY(-1px); animation-timing-function: ease-in; }
+  50% { transform: translateY(2.3px); animation-timing-function: cubic-bezier(0.22, 1.3, 0.36, 1); }
+  86%, 100% { transform: translateY(0); }
+}
+
+@keyframes tray-impact {
+  0%, 49% { transform: translateY(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  55% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  69% { transform: translateY(-0.14px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  84%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-trigger:hover .download-arrow,
+  .download-trigger:hover .download-tray { animation: none; }
+}
+
+/* Animated forward arrow — plays once on card hover. */
+.forward-icon .forward-arrow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.hover-card:hover .forward-arrow {
+  animation: arrow-forward 1.3s linear 1;
+  will-change: transform;
+}
+
+@keyframes arrow-forward {
+  0%, 16% { transform: translateX(0); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  30% { transform: translateX(-0.95px); animation-timing-function: ease-in; }
+  50% { transform: translateX(1.3px); animation-timing-function: cubic-bezier(0.22, 1.3, 0.36, 1); }
+  86%, 100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card:hover .forward-arrow { animation: none; }
+}
+
+/* "Request mapping" card — rises + fades in when a locked county is picked. */
+.request-card {
+  animation: card-rise 240ms cubic-bezier(0, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .request-card { animation: none; }
+}

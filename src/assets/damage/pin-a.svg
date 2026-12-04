@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48.4" height="48.4" viewBox="0 0 48.4 48.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147227528" filter="url(#filter0_d_0_525)">
+<circle id="Ellipse 33" cx="24.2" cy="20.2" r="18" fill="#FEFEFB" stroke="#6266E6"/>
+<circle id="Ellipse 32" cx="24.2" cy="20.2" r="14" fill="#6266E6"/>
+<g id="Washouts">
+<g id="road">
+<path id="Vector" d="M24.2 14.2V17.2M24.2 23.2V26.2M20.6 26.2H27.8C28.9314 26.2 29.4971 26.2 29.8485 25.8485C30.2 25.4971 30.2 24.9314 30.2 23.8V16.6C30.2 15.4686 30.2 14.9029 29.8485 14.5515C29.4971 14.2 28.9314 14.2 27.8 14.2H20.6C19.4686 14.2 18.9029 14.2 18.5515 14.5515C18.2 14.9029 18.2 15.4686 18.2 16.6V23.8C18.2 24.9314 18.2 25.4971 18.5515 25.8485C18.9029 26.2 19.4686 26.2 20.6 26.2Z" stroke-width="1.33333" stroke-linejoin="round" stroke="#FEFEFB"/>
+</g>
+<path id="Vector 10934" d="M18.2181 20.8667L19.8205 19.8746C20.6601 19.3548 21.7183 19.3415 22.5707 19.8402L23.1355 20.1706C23.8819 20.6072 24.7936 20.6548 25.5814 20.2983L30.2181 18.2" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#FEFEFB"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_525" x="0" y="0" width="48.4" height="48.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2.85"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_525"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_525" result="shape"/>
+</filter>
+</defs>
+</svg>
