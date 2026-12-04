@@ -1,7 +1,7 @@
 import mapboxgl, { type ExpressionSpecification, type GeoJSONSource, type Map as MapboxMap } from "mapbox-gl";
 import { DAMAGE_TYPES, SEVERITY_COLORS, pinsFrom, type DamageType, type Severity, type ShownSegment } from "./model";
 import { DAMAGE_ICON_SVGS, DAMAGE_ICON_URLS } from "./icons";
-import { ROAD_PHOTO_URL, type DetectionShape } from "./segment-detail";
+import { ROAD_PHOTO_FILE, type DetectionShape } from "./segment-detail";
 
 // Mapbox sources + layers for the road-damage view: severity-colored lines, a hover glow,
 // and clustered pins (numbered purple circles; single pins show their damage-type icon).
@@ -285,7 +285,7 @@ export function setRoadPhoto(map: MapboxMap, corners: Corners | null) {
     return;
   }
   if (src) src.setCoordinates(corners);
-  else map.addSource(PHOTO_SOURCE, { type: "image", url: ROAD_PHOTO_URL, coordinates: corners });
+  else map.addSource(PHOTO_SOURCE, { type: "image", url: `${import.meta.env.BASE_URL}${ROAD_PHOTO_FILE}`, coordinates: corners });
   if (!map.getLayer(PHOTO_LAYER)) {
     const before = map.getLayer("damage-detection-fill") ? "damage-detection-fill" : undefined;
     map.addLayer({ id: PHOTO_LAYER, type: "raster", source: PHOTO_SOURCE, paint: { "raster-fade-duration": 0, "raster-opacity": 1 } }, before);

@@ -28,7 +28,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          BASE_PATH: /Disaster-Project/
+          BASE_PATH: /disaster-project/
           VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:

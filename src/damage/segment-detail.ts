@@ -154,7 +154,8 @@ export function detectionShapes(seg: ShownSegment, items: DamageItem[]): Detecti
 // Stand-in aerial photo (public/fake-road.jpg, from the Figma detail frame) laid under the opened
 // road until real imagery is available. The photo's road runs left to right at ROAD_V of its
 // height; we turn it to the road's overall heading and centre it on the road's midpoint.
-export const ROAD_PHOTO_URL = "/fake-road.jpg";
+/** File name in public/; layers.ts prefixes the site's base path (GitHub Pages serves it under a sub-path). */
+export const ROAD_PHOTO_FILE = "fake-road.jpg";
 const PHOTO_ASPECT = 2589 / 1216;
 const ROAD_V = 0.485;
 
